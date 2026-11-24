@@ -1,0 +1,15 @@
+### `configs/hardware_ada_sm89.yaml`
+
+```yaml
+architecture: "Ada Lovelace"
+compute_capability: "8.9"
+gencode: "arch=compute_89,code=sm_89"
+device_id: 0
+lock_clocks:
+  enabled: true
+  sm_clock_mhz: 2520       # Adjust to your Ada GPU sustained base/locked clock (e.g., RTX 4090 / L40S)
+  mem_clock_mhz: 10501
+l2_cache_control:
+  flush_multiplier: 2.0    # Flush buffer = 2x queried cudaDevAttrL2CacheSize (e.g., 144 MB on RTX 4090)
+  min_flush_mb: 128
+thermal_limit_c: 78
